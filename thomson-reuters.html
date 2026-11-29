@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thomson Reuters | Portfolio Piece</title>
+<style>
+:root {
+  --bg: #fcfcfb;
+  --surface: #ffffff;
+  --ink: #1d1e22;
+  --muted: #5d6068;
+  --line: #e4e4e1;
+  --accent: #9a9da4;
+  --accent-2: #1d1e22;
+  --tag-bg: #efefed;
+  --tag-ink: #3d3f45;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+    --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+  --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Header */
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
+.logo-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); position: relative; }
+.logo-mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); }
+nav { display: flex; gap: 1.75rem; }
+nav a { text-decoration: none; font-weight: 500; color: var(--muted); padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Intro */
+.intro { padding: 5.5rem 1.5rem 4rem; }
+.intro h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1.5rem; max-width: 16ch; }
+.intro p { color: var(--muted); max-width: 56ch; margin: 0; font-size: 1.15rem; }
+.intro-rule { width: 56px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.75rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* Cards */
+.work { padding-bottom: 5rem; }
+.work h2 { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; overflow: hidden; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.thumb { margin: -1.5rem -1.5rem .25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; color: var(--tag-ink); font-size: .9rem; font-weight: 500; }
+.thumb img, .thumb .thumb-ph { width: 100%; height: 100%; transition: transform .4s ease; }
+.thumb img { object-fit: cover; display: block; }
+.thumb .thumb-ph { display: flex; align-items: center; justify-content: center; }
+.card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .card, .thumb img, .thumb .thumb-ph { transition: none; } .card:hover, .card:focus-within { transform: none; } .card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: none; } }
+.card h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; flex: 1; }
+.tag { align-self: flex-start; background: var(--tag-bg); color: var(--tag-ink); font-size: .85rem; font-weight: 500; padding: .15rem .65rem; border-radius: 999px; }
+.card a { font-weight: 500; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.card a:hover { color: var(--accent-2); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 2rem 0; }
+.foot { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.contact a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .intro { padding: 3.5rem 1.5rem 2.5rem; }
+}
+
+/* Project page */
+.project-hero { padding: 4.5rem 1.5rem 3rem; }
+.back { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
+.back:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.project-hero h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; margin: 1rem 0 1.25rem; max-width: 20ch; }
+.project-hero p { color: var(--muted); max-width: 60ch; margin: 0; font-size: 1.15rem; }
+.proj-section { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.proj-section h2 { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.proj-body { max-width: 68ch; }
+.proj-body p { margin: 0 0 1rem; line-height: 1.7; }
+.proj-body p:last-child { margin-bottom: 0; }
+.figure { margin: 2rem 0 0; }
+.figure-img {  border-radius: 12px; overflow: hidden; background: var(--tag-bg); color: var(--tag-ink); display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.figure-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.figure figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.project-main { padding: 0 1.5rem 4rem; }
+@media (max-width: 760px) {
+  .proj-section { grid-template-columns: 1fr; gap: 1rem; }
+  .project-hero { padding: 3rem 1.5rem 2rem; }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Jordan Rivera home"><span class="logo-mark" aria-hidden="true"></span>Smrithi Srinivasan</a>
+    <nav aria-label="Main">
+      <a href="./About page.html">About</a>
+      <a href="./Smrithi Srinivasan- 2026- Conversation Design Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+  <div class="wrap project-hero">
+    <a class="back" href="/index.html">Back to all projects</a>
+    <div class="tags"><span class="tag">Conversation Design</span><span class="tag">Content Design</span></div>
+    <h1>Triva-Thomson Reuters</h1>
+    <p>A customer service chatbot meant to help with accounting software and legal software </p>
+  </div>
+
+  <div class="wrap project-main">
+    <section class="proj-section" id="project-context">
+      <h2>Project Context</h2>
+      <div class="proj-body">
+        <p>Triva, or the Thomson Reuters Intelligent Virtual Agent, is a chatbot used for three customer segments: small business accountants, corporate accountants and legal professionals. They were created in June 2020 during COVID. I came in September 2022 and I joined when the company was working on adding new use cases. I worked with a Scrum team that included 12 development team members, 3 ops members (originally), 1 product manager, 1 product/UI designer and 1 other conversation designer. </p>
+        <p>My daily tasks included: creating and updating different use cases and states (error states, live agent hours, etc). I also worked on side projects such as: a competitive analysis, NLU research (failure), incorporating Acrolinx (a grammar AI tool), etc to find ways to improve the chatbot. </p>
+
+      </div>
+    </section>
+    <section class="proj-section" id="problem">
+      <h2>Problems</h2>
+      <div class="proj-body">
+        <p>Triva was a growing chatbot that needed new use cases or had use cases that were updated. Also, there were always areas of improvements needed for that chatbot.</p>
+      </div>
+    </section>
+    <section class="proj-section" id="solution">
+      <h2>Solution</h2>
+      <div class="proj-body">
+        <p>Find ways to create use cases and improve the chatbot </p>
+      </div>
+    </section>
+    <section class="proj-section" id="Daily-Tasks">
+      <h2>Daily Tasks</h2>
+      <div class="proj-body">
+        <p>Customers felt frustrated waiting long queues. This led to the creation of the first chatbot. As a conversation designer, my task was to create new uses for the chatbot. This is the process.  </p>
+
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/daily-task-1.png" alt="Two people talking together with a form in the middle"></div><figcaption>Talk to subject matter experts or project managers for knowledge</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/daily-task-2.png" alt="Website with magnifying glass"></div><figcaption>Research use case online</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/daily-task-3.png" alt="3 rectangles with lines connected to one another"></div><figcaption>Create chatbot flow design</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/daily-task-4.png" alt="Person connected to 3 rectangles with lines on them "></div><figcaption>Present the design to stakeholders for approval or to make changes</figcaption></figure>
+        <p>My team and I looked for areas of improvement and brought ideas to meetings. After discussion about the changes needed, my counterpart or I would update the design on LucidSpark and get approval from our project manager.   </p>
+        <p>I also created two repositories for documentation. The first repository was for best practice articles. Best practice articles focused on the following topics: connection between UX and conversation design, NLU best practices, user personas for different bots, Triva’s bot persona (my manager wrote this for a presentation earlier), etc.    </p>
+        <p>The second repository was the bot’s flow documentation. For flow documentation, my colleague and I created a team repository on LucidSpark. We also documented every path a user can take on each bot. The documentation was updated when changes were made to the bot.     </p>
+ 
+      </div>
+    </section>
+    <section class="proj-section" id="side-projects">
+      <h2>Side Projects</h2>
+      <div class="proj-body">
+        <p> When I wasn’t working on daily tasks, I had a number of side projects to work on. Here’s a list of what I worked on and their impact.    </p>
+        <p> My daily tasks included: creating and updating different use cases and states (error states, live agent hours, etc). I also worked on side projects such as: a competitive analysis, NLU research (failure), incorporating Acrolinx (a grammar AI tool), etc to find ways to improve the chatbot.    </p>
+
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/Side-Project-1.png" alt="Person climbing stairs"></div><figcaption>Improved Triva's foundation: Created a competitive analysis to learn from industry leaders, integrated Acrolinx for writing style consistency, and updated documentation</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/Side- Project-2.png" alt ="Picture of lightbulb connected to three people"></div><figcaption>Boosted accessibility: Collaborated with the accessibility team to ensure equal opportunity for Triva users</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/Side- Project-3.png" alt ="Picture of person in a circle"></div><figcaption>Optimized content: Conducted a content deep dive to refine consistency across all three bots</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/Side- Project-4.png" alt ="Picture of two pieces of paper with lines in it. Next to the paper is a magnifying glass with a big glass"></div><figcaption>Explored new features: Researched Intent Discovery within Kore.AI, a tool to potentially identify and add new intents for future use cases</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/thomson-reuters-image-files/Images of Triva on Thomson Reuters Website.png" alt ="Picture of mouse arrow with circles surrounding it"></div><figcaption>Image of Triva on website</figcaption></figure>
+      </div>
+    </section>
+      <section class="proj-section" id="limitations">
+      <h2>Limitations</h2>
+      <div class="proj-body">
+        <p> Working in a large corporation brought new learnings: limited interaction due to silos, indirect customer understanding through SMEs and support agents, and a shift from immediate user feedback to observing impact through leadership and dashboards. I also had to independently maintain UX skills with tools like Figma. My failures included focusing on one-off terms in NLU updates, using incorrect customer terms in chatbots, delivering poor developer feedback, and ultimately experiencing a layoff. </p>
+      </div>
+    </section>
+
+     <section class="proj-section" id="conclusion">
+      <h2>Conclusion</h2>
+      <div class="proj-body">
+        <p> My time at Thomson Reuters as a conversation designer was incredible. It reignited my passion for the field, allowing me to hone my skills and build use cases for diverse customer segments across legal and accounting. As a team member, I learned the ropes of corporate environments and witnessed the growing importance of AI in conversation design.  </p>
+      </div>
+    </section>
+   
+     
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Created by Claude with prompts by Smrithi Srinivasan</span>
+    <div class="contact">
+      <a href="mailto:smrithisrinivasan47@gmail.com">smrithisrinivasan47@gmail.com</a>
+      <a href="tel:+2484709209">(248)470-9209</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
