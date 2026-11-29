@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thomson Reuters | Portfolio Piece</title>
+<style>
+:root {
+  --bg: #fcfcfb;
+  --surface: #ffffff;
+  --ink: #1d1e22;
+  --muted: #5d6068;
+  --line: #e4e4e1;
+  --accent: #9a9da4;
+  --accent-2: #1d1e22;
+  --tag-bg: #efefed;
+  --tag-ink: #3d3f45;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+    --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+  --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Header */
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
+.logo-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); position: relative; }
+.logo-mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); }
+nav { display: flex; gap: 1.75rem; }
+nav a { text-decoration: none; font-weight: 500; color: var(--muted); padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Intro */
+.intro { padding: 5.5rem 1.5rem 4rem; }
+.intro h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1.5rem; max-width: 16ch; }
+.intro p { color: var(--muted); max-width: 56ch; margin: 0; font-size: 1.15rem; }
+.intro-rule { width: 56px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.75rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* Cards */
+.work { padding-bottom: 5rem; }
+.work h2 { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; overflow: hidden; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.thumb { margin: -1.5rem -1.5rem .25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; color: var(--tag-ink); font-size: .9rem; font-weight: 500; }
+.thumb img, .thumb .thumb-ph { width: 100%; height: 100%; transition: transform .4s ease; }
+.thumb img { object-fit: cover; display: block; }
+.thumb .thumb-ph { display: flex; align-items: center; justify-content: center; }
+.card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .card, .thumb img, .thumb .thumb-ph { transition: none; } .card:hover, .card:focus-within { transform: none; } .card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: none; } }
+.card h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; flex: 1; }
+.tag { align-self: flex-start; background: var(--tag-bg); color: var(--tag-ink); font-size: .85rem; font-weight: 500; padding: .15rem .65rem; border-radius: 999px; }
+.card a { font-weight: 500; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.card a:hover { color: var(--accent-2); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 2rem 0; }
+.foot { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.contact a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .intro { padding: 3.5rem 1.5rem 2.5rem; }
+}
+
+/* Project page */
+.project-hero { padding: 4.5rem 1.5rem 3rem; }
+.back { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
+.back:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.project-hero h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; margin: 1rem 0 1.25rem; max-width: 20ch; }
+.project-hero p { color: var(--muted); max-width: 60ch; margin: 0; font-size: 1.15rem; }
+.proj-section { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.proj-section h2 { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.proj-body { max-width: 68ch; }
+.proj-body p { margin: 0 0 1rem; line-height: 1.7; }
+.proj-body p:last-child { margin-bottom: 0; }
+.figure { margin: 2rem 0 0; }
+.figure-img {  border-radius: 12px; overflow: hidden; background: var(--tag-bg); color: var(--tag-ink); display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.figure-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.figure figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.project-main { padding: 0 1.5rem 4rem; }
+@media (max-width: 760px) {
+  .proj-section { grid-template-columns: 1fr; gap: 1rem; }
+  .project-hero { padding: 3rem 1.5rem 2rem; }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Jordan Rivera home"><span class="logo-mark" aria-hidden="true"></span>Smrithi Srinivasan</a>
+    <nav aria-label="Main">
+      <a href="./About page.html">About</a>
+      <a href="./Smrithi Srinivasan- 2026- Conversation Design Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap project-hero">
+    <a class="back" href="#">Back to all projects</a>
+    <div class="tags"><span class="tag">Conversation Design</span><span class="tag">UX Research</span></div>
+    <h1>Breezy the Beaver- The To Do List</h1>
+    <p>Conducted UX research on a to-do list experience </p>
+  </div>
+
+  <div class="wrap project-main">
+    <section class="proj-section" id="project-context">
+      <h2>Project Context</h2>
+      <div class="proj-body">
+        <p>My supervisor created a chatbot named Breezy with an eager beaver character to assist users in managing their to-do lists. I gathered feedback from 20 to 30 users to understand their experiences and suggestions for improving Breezy.  </p>
+
+      </div>
+    </section>
+    <section class="proj-section" id="problem">
+      <h2>Problems</h2>
+      <div class="proj-body">
+        <p>Find out who main users were and their preferences towards Breezy.</p>
+      </div>
+    </section>
+    <section class="proj-section" id="solution">
+      <h2>Solution</h2>
+      <div class="proj-body">
+        <p>Conduct user experience research to understand who the users were and what their preferences were. </p>
+      </div>
+    </section>
+    <section class="proj-section" id="clickstream-analysis">
+      <h2>Clickstream Analysis</h2>
+      <div class="proj-body">
+        <p>In this part, we looked at info about who uses the app and how they used it. From 29 users, we found most are female and from the US, with others from places like France and Brazil. Many speak English, but also French, Portuguese, or Dutch.  </p>
+
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/1.png" alt="Brazil, American and French flags"></div><figcaption>From 29 users, we found most are female and from the US, with others from places like France and Brazil.</figcaption></figure>
+        <p>Users often use the to-do list and regularly add tasks. They also quickly try out different parts of the chatbot, showing they understand it fast. But we also found some things that could be better.    </p>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/2.png" alt="Arrow key"></div><figcaption>Users preferred tapping options on Facebook Messenger to add tasks, rather than typing them out. </figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/3.png" alt="Bell icon"></div><figcaption>Users disliked receiving daily reminders  </figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/4.png" alt="Two people talking"></div><figcaption>While users liked Breezy, they desired more interaction and complexity. They wanted her to respond to various comments and messages.   </figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/5.png" alt="Calendar"></div><figcaption>Users expressed a desire to respond to messages or schedule appointments    </figcaption></figure>
+
+      </div>
+    </section>
+    <section class="proj-section" id="survey">
+      <h2>Survey</h2>
+      <div class="proj-body">
+        <p> Following the clickstream analysis, I conducted a survey with previous users over three weeks. Despite only six previous users responding, we combined their feedback with responses from five new users in our unmoderated usability test to get more results.    </p>
+
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/6.png" alt="Star with smiley face and checkmark on a calendar"></div><figcaption>We asked our previous users to rate Breezy’s personality on a scale of 1 to 10, 1 being that she has a terrible personality while 10 means that she is very friendly. Previous users rated Breezy's personality as 7/10, while new users rated it as 8.4/10. Most users described her as cute and fun, though two saw her more as a to-do list. </figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/7.png" alt ="Stick figure jumping"></div><figcaption>We also asked previous users how they would describe Breezy in a few short words. Among new users, 3 out of 5 found her to be a lot of fun. We also asked how easy it was to use Breezy’s features non a scale of 1 to 10. Both previous and new users found her features easy to use, with scores averaging 9.33/10 and 9.6/10, respectively. <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/8.png" alt ="3 check labels and bell icon"></div><figcaption>Finally, we asked users what Breezy’s most memorable features were. New users appreciated the ability to prioritize tasks, while previous users liked the daily reminders. </figcaption></figure>
+      </div>
+    </section>
+      <section class="proj-section" id="Unmoderated Usability Test">
+      <h2>Unmoderated Usability Test</h2>
+      <div class="proj-body">
+        <p> After conducting the surveys on previous users, I went ahead and conducted an unmoderated users on the service, trymyui.com with new users. For this section, we went ahead and conducted 5 unmoderated usability testing sessions with new users who used facebook often and who used to-do lists often. It should be noted that these users between their early 20s and early 40s. </p>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/Trymyui.jpg" alt =""></div><figcaption> Image of Trymyui on Facebook Messenger <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/9.png" alt =""></div><figcaption> All users managed to use the add task button, yet some preferred typing tasks directly.  <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/10.png" alt =""></div><figcaption> Users easily deleted tasks, rearranged tasks, and accessed the settings page, but 2 users disliked horizontal scrolling for menu options on Facebook Messenger.   <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/11.png" alt =""></div><figcaption>  When asked to tell a joke, two users struggled initially but eventually figured out they had to click an automated response for further feedback.    <figcaption></figure>
+        <p> After usability testing, we asked about users' experience with other to-do list apps and their familiarity with Breezy's counterparts. Here were the findings. </p>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/12.png" alt =""></div><figcaption>  Most new users used conventional to-do lists, with only one familiar with a Breezy-like app    <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/13.png" alt =""></div><figcaption>  Users purchased apps for self-improvement or entertainment<figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/14.png" alt =""></div><figcaption> Users suggested expanding Breezy's reminder features and integrating with software like Siri or Google Calendar <figcaption></figure>
+        <p> Finally, we also asked users to complete the same survey questions we asked our previous users. The results for the survey questions are listed in the previous section. </p>
+
+
+      </div>
+    </section>
+
+     <section class="proj-section" id="final-recommendations">
+      <h2>Final Recommendations</h2>
+      <div class="proj-body">
+        <p> After my research, I drafted recommendations for immediate implementation to my supervisor. Firstly, my supervisor and I decided to give the welcome message clearer instructions for users to understand Breezy's functions easily. Secondly, we expanded the chatbot's personality by incorporating personalized responses on topics based on user feedback.  </p>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/Breezy Personalized Page.png" alt =""></div><figcaption>Personalized Responses for Breezy  <figcaption></figure>
+        <p> Initially, I suggested changing the reminders system either by removing it entirely or offering further customization options. However, due to limitations with Manychat, it wasn’t feasible. Lastly, I created user personas to better understand our target audience, as their identity was initially unknown during the research phase.  </p>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/Persona-1.png" alt =""></div><figcaption>First User Persona  <figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/breezy-image-files/Persona-2.png" alt =""></div><figcaption>Second User Persona  <figcaption></figure>
+
+      </div>
+    </section>
+
+     <section class="proj-section" id="limitations">
+      <h2>Limitations</h2>
+      <div class="proj-body">
+        <p> I encountered several limitations during this project. Firstly, the low response rate to my survey - only 6 from old users and 5 from new users – made it statistically insignificant even though there was a three-week wait for more responses. Another consideration is that I was given advice to reach out to users who used potential competitors of Breezy to understand their thoughts about her. However, at the time, my supervisor and I only knew of one competitor.There was also the possibility of bias in responses from previous users who may have been friends or family of employees. Finally, , our user selection wasn't restricted to one-time Breezy users. We tried to be inclusive as possible to get more users.  </p>
+       
+      </div>
+    </section>
+    
+     <section class="proj-section" id="conclusion">
+      <h2>Conclusion</h2>
+      <div class="proj-body">
+        <p> This project brought me full circle, returning to the company that introduced me to UX/UI. I learned Breezy's unique personality and expanded its potential. It rekindled my interest in chatbots and user interaction with AI. As my first solo UX research project, it was a valuable learning experience. Moving forward, I aim to stay in AI and explore beyond chatbots.  </p>
+       
+      </div>
+    </section>
+   
+     
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Created by Claude with prompts by Smrithi Srinivasan</span>
+    <div class="contact">
+      <a href="mailto:smrithisrinivasan47@gmail.com">smrithisrinivasan47@gmail.com</a>
+      <a href="tel:+2484709209">(248) 470-9209</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

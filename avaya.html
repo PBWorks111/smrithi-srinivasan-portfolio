@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaya | Portfolio Piece</title>
+<style>
+:root {
+  --bg: #fcfcfb;
+  --surface: #ffffff;
+  --ink: #1d1e22;
+  --muted: #5d6068;
+  --line: #e4e4e1;
+  --accent: #9a9da4;
+  --accent-2: #1d1e22;
+  --tag-bg: #efefed;
+  --tag-ink: #3d3f45;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+    --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141517; --surface: #1c1d21; --ink: #f2f2f0; --muted: #a2a5ad;
+  --line: #2c2e33; --tag-bg: #2a2c31; --tag-ink: #d0d2d8; --accent: #6f727a; --accent-2: #f2f2f0;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Header */
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
+.logo-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); position: relative; }
+.logo-mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); }
+nav { display: flex; gap: 1.75rem; }
+nav a { text-decoration: none; font-weight: 500; color: var(--muted); padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Intro */
+.intro { padding: 5.5rem 1.5rem 4rem; }
+.intro h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1.5rem; max-width: 16ch; }
+.intro p { color: var(--muted); max-width: 56ch; margin: 0; font-size: 1.15rem; }
+.intro-rule { width: 56px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.75rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* Cards */
+.work { padding-bottom: 5rem; }
+.work h2 { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; overflow: hidden; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.thumb { margin: -1.5rem -1.5rem .25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; color: var(--tag-ink); font-size: .9rem; font-weight: 500; }
+.thumb img, .thumb .thumb-ph { width: 100%; height: 100%; transition: transform .4s ease; }
+.thumb img { object-fit: cover; display: block; }
+.thumb .thumb-ph { display: flex; align-items: center; justify-content: center; }
+.card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .card, .thumb img, .thumb .thumb-ph { transition: none; } .card:hover, .card:focus-within { transform: none; } .card:hover .thumb img, .card:hover .thumb .thumb-ph, .card:focus-within .thumb img, .card:focus-within .thumb .thumb-ph { transform: none; } }
+.card h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; flex: 1; }
+.tag { align-self: flex-start; background: var(--tag-bg); color: var(--tag-ink); font-size: .85rem; font-weight: 500; padding: .15rem .65rem; border-radius: 999px; }
+.card a { font-weight: 500; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.card a:hover { color: var(--accent-2); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 2rem 0; }
+.foot { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.contact a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .intro { padding: 3.5rem 1.5rem 2.5rem; }
+}
+
+/* Project page */
+.project-hero { padding: 4.5rem 1.5rem 3rem; }
+.back { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
+.back:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.project-hero h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; margin: 1rem 0 1.25rem; max-width: 20ch; }
+.project-hero p { color: var(--muted); max-width: 60ch; margin: 0; font-size: 1.15rem; }
+.proj-section { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.proj-section h2 { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.proj-body { max-width: 68ch; }
+.proj-body p { margin: 0 0 1rem; line-height: 1.7; }
+.proj-body p:last-child { margin-bottom: 0; }
+.figure { margin: 2rem 0 0; }
+.figure-img { aspect-ratio: 21 / 9; border-radius: 12px; overflow: hidden; background: var(--tag-bg); color: var(--tag-ink); display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.figure-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.figure figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.project-main { padding: 0 1.5rem 4rem; }
+@media (max-width: 760px) {
+  .proj-section { grid-template-columns: 1fr; gap: 1rem; }
+  .project-hero { padding: 3rem 1.5rem 2rem; }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Jordan Rivera home"><span class="logo-mark" aria-hidden="true"></span>Smrithi Srinivasan</a>
+    <nav aria-label="Main">
+      <a href="./About page.html">About</a>
+      <a href="./Smrithi Srinivasan- 2026- Conversation Design Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap project-hero">
+    <a class="back" href="#">Back to all projects</a>
+    <div class="tags"><span class="tag">Conversational Design</span></div>
+    <h1>Avaya</h1>
+    <p>Internal Global Support Services and IVR Usability Recommendations</p>
+  </div>
+
+  <div class="wrap project-main">
+    <section class="proj-section" id="problem">
+      <h2>Problems</h2>
+      <div class="proj-body">
+        <p>The internal support chatbot was outdated and had redundant use cases. It needed to be redesigned to provide better support to a new audience. There were legacy voice bots that needed to be analyzed for usability improvement.</p>
+      </div>
+    </section>
+    <section class="proj-section" id="solution">
+      <h2>Results/Solutions</h2>
+      <div class="proj-body">
+        <p>I replicated, edited and created new use cases for internal chatbot for increased usability for users and did data analysis on legacy voice bots to identify areas of improvement for usability </p>
+      </div>
+    </section>
+    <section class="proj-section" id="Internal Chatbot- Project Scope">
+      <h2>Internal Chatbot- Project Scope</h2>
+      <div class="proj-body">
+        <p>The company decided to redesign the current internal support chatbot for customers. The current support chatbot contained use cases that were outdated and redundant. Stakeholders believed the chatbot wasn’t supporting customers’ needs. The chatbot also had new use cases that needed to be included within the bot.  </p>
+        <p>User could use the old system within the internal help center, but there wasn’t enough traction from them. Stakeholders decided the bot was needed to be redesigned.  </p>
+      </div>
+    </section>
+    <section class="proj-section" id="voicebot-usability-recommendations">
+      <h2>IVR Usability Recommendations</h2>
+      <div class="proj-body">
+        <p> As a consulting company, Avaya worked with different companies for different use cases. I got to work on two different voice bots that were considered legacy systems. Their recognition systems were very old.   </p>
+        <p> The first project was for an airlines. I reviewed their transcripts to understand which utterances/words were recognized by the system and which ones weren’t. I did this for the crew voicebot and their passenger voicebot. I ended up providing the following recommendations:    </p>
+
+        <figure class="figure"><div class="figure-img"><img src = "/avaya-image-files/7.png" alt="Two emojis facing each other. One talking to the other emoji"></div><figcaption>Adding possible synonyms to existing use cases to help the bot recognize users’ utterances more</figcaption></figure>
+        <figure class="figure"><div class="figure-img"><img src = "/avaya-image-files/8.png" alt ="Picture of person connected to transcript, graphs and forms"></div><figcaption>Eliminating utterances that were similar with different use cases</figcaption></figure>
+        <p> Another project I worked was a voicebot for a utilities company. I helped test out street names in different languages. I was able to identify which names weren’t recognized by the system. </p>
+
+      </div>
+    </section>
+      <section class="proj-section" id="voicebot-usability-recommendations">
+      <h2>Limitations</h2>
+      <div class="proj-body">
+        <p> For the UX designs, there were situations where the transfer protocols for certain languages. Additionally, we had to make sure the generative AI and the current chatbot were working together. The voicebots I worked on were legacy systems and didn’t have up to date software. </p>
+      </div>
+    </section>
+
+     <section class="proj-section" id="voicebot-usability-recommendations">
+      <h2>Conclusion</h2>
+      <div class="proj-body">
+        <p> Overall, I learned a lot from this experience. I worked with tools like Nuance Transcription and parseTool for the voicebots. I also got to explore different AI tools like Cognigy and Google Dialogflow more in depth for the new bot. Learning how to design was an amazing experience as I got to work with old style chatbots with generative AI. Overall, there’s still a lot more I wish I did.  </p>
+      </div>
+    </section>
+   
+     
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Created by Claude with prompts by Smrithi Srinivasan</span>
+    <div class="contact">
+      <a href="mailto:smrithisrinivasan47@gmail.com">smrithisrinivasan47@gmail.com</a>
+      <a href="tel:+2484709209">(248) 470-9209</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
